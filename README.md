@@ -14,6 +14,7 @@ The installer:
 
 - Backs up an existing profile with a timestamped `oldprofile-*.ps1` file.
 - Installs this repository's `Microsoft.PowerShell_profile.ps1`.
+- Installs this repository's `CTTcustom.ps1` if you do not already have one.
 - Installs Oh My Posh, zoxide, Terminal-Icons, and the CaskaydiaCove Nerd Font.
 - Downloads the `cobalt2.omp.json` theme into your PowerShell profile directory.
 

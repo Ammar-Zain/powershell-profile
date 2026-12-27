@@ -11,3 +11,9 @@ if (-not (Test-Path -Path $profileDir)) {
 }
 
 Copy-Item -Path $sourcePath -Destination $profilePath -Force
+
+$customSourcePath = Join-Path -Path $PSScriptRoot -ChildPath 'CTTcustom.ps1'
+$customPath = Join-Path -Path $profileDir -ChildPath 'CTTcustom.ps1'
+if ((Test-Path -Path $customSourcePath -PathType Leaf) -and -not (Test-Path -Path $customPath)) {
+    Copy-Item -Path $customSourcePath -Destination $customPath
+}

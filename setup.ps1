@@ -1,4 +1,5 @@
 $profileSourceUri = 'https://github.com/Ammar-Zain/powershell-profile/raw/main/Microsoft.PowerShell_profile.ps1'
+$customSourceUri = 'https://github.com/Ammar-Zain/powershell-profile/raw/main/CTTcustom.ps1'
 $themeSourceUri = 'https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/cobalt2.omp.json'
 
 function Enable-Tls12 {
@@ -98,6 +99,30 @@ function Install-Profile {
         }
     } finally {
         Remove-Item -Path $tempProfile -ErrorAction SilentlyContinue
+    }
+}
+
+function Install-CustomProfile {
+    param(
+        [Parameter(Mandatory)][string]$SourceUri,
+        [Parameter(Mandatory)][string]$ProfilePath
+    )
+
+    $customPath = Join-Path (Split-Path -Path $ProfilePath -Parent) 'CTTcustom.ps1'
+    if (Test-Path -Path $customPath) {
+        Write-Host "Keeping existing customizations at [$customPath]."
+        return
+    }
+
+    $tempCustom = Join-Path $env:TEMP 'CTTcustom.ps1'
+    try {
+        Save-UriToFile -Uri $SourceUri -OutFile $tempCustom
+        Copy-Item -Path $tempCustom -Destination $customPath -ErrorAction Stop
+        Write-Host "Customizations installed to [$customPath]."
+    } catch {
+        Write-Warning "Failed to install CTTcustom.ps1. Error: $_"
+    } finally {
+        Remove-Item -Path $tempCustom -ErrorAction SilentlyContinue
     }
 }
 
@@ -224,6 +249,7 @@ try {
 
 $profilePath = $PROFILE.CurrentUserCurrentHost
 Install-Profile -SourceUri $profileSourceUri -ProfilePath $profilePath
+Install-CustomProfile -SourceUri $customSourceUri -ProfilePath $profilePath
 Install-WinGetPackage -Id 'JanDeDobbeleer.OhMyPosh' -Name 'Oh My Posh' | Out-Null
 Install-WinGetPackage -Id 'ajeetdsouza.zoxide' -Name 'zoxide' | Out-Null
 Install-OhMyPoshTheme | Out-Null
