@@ -4,3 +4,6 @@ $updateInterval_Override = [int]::MaxValue
 
 # Open files in Notepad++: npp hello.txt
 Set-Alias -Name 'npp' -Value 'C:\Program Files\Notepad++\notepad++.exe'
+
+# Open files in Vim: vi hello.txt
+Set-Alias -Name 'vi' -Value 'vim'
